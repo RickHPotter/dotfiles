@@ -12,6 +12,8 @@ module Scripting
       @pg_user     = "postgres"
       @pg_password = "postgres"
       @pg_hba_conf = File.expand_path("/etc/postgresql/16/main/pg_hba.conf")
+      @pg_hba_conf = File.expand_path("/etc/postgresql/15/main/pg_hba.conf") unless File.exist? @pg_hba_conf
+      @pg_hba_conf = File.expand_path("/etc/postgresql/14/main/pg_hba.conf") unless File.exist? @pg_hba_conf
       @pg_hba_conf_backup = File.expand_path("#{pg_hba_conf}.bak")
       super
     end
