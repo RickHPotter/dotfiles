@@ -1,0 +1,11 @@
+[package]
+name = "dotfiles"
+version = "0.1.0"
+edition = "2024"
+description = "Omarchy dotfiles installer with CLI and TUI"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+ratatui = "0.29"

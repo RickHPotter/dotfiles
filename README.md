@@ -1,47 +1,45 @@
-# Dotfiles Setup Guide
+# Omarchy Dotfiles
 
-<!--toc:start-->
-- [Dotfiles Setup Guide](#dotfiles-setup-guide)
-  - [Warning](#warning)
-  - [Prerequisites](#prerequisites)
-  - [Step-by-Step Instructions](#step-by-step-instructions)
-<!--toc:end-->
-
-This guide will help you set up your environment using the provided scripts. Follow these steps to ensure everything is configured correctly.
-
-## Warning
-
-Before you begin, understand that this WILL overwrite your current environment.
+Rust-based dotfiles installer for **Omarchy** (Arch Linux) with both an interactive **TUI** and **CLI** flags.
 
 ## Prerequisites
 
-Before you begin, make sure you have the necessary permissions to execute scripts. That includes being able to `sudo`. This was tested in Ubuntu.
+- Omarchy (Arch Linux) with `mise` (preinstalled)
+- Rust toolchain (if building from source: `mise use -g rust@latest`)
 
-## Step-by-Step Instructions
-
-Open your terminal and navigate to the directory containing your scripts. Then, run the following commands:
-
-```bash
-chmod +x 01.\ sh_environment.sh
-```
-
-Then, run the following commands to execute the scripts:
+## Build
 
 ```bash
-source ~/.bashrc
-ruby main.rb --except-neovim [--no-postgres --no-oracle --no-flutter no-kitty --no-fonts --no-git]
-ruby main.rb --only-neovim
-
-source ~/.bashrc
-
-# MAKE kitty default
-sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator $(which kitty) 50
-update-alternatives --display x-terminal-emulator # check
-gsettings set org.gnome.desktop.default-applications.terminal exec $(which kitty)
-gsettings get org.gnome.desktop.default-applications.terminal exec # check
-# CTRL+ALT+T now opens Kitty instead of the default terminal
-
-chsh $(which zsh) # might be necessary
-t_fin
-CTRL + A + I # install tmux plugins
+cargo build --release
 ```
+
+The single executable is generated at `./target/release/dotfiles`.
+
+## Usage
+
+Run without arguments to open the interactive TUI:
+
+```bash
+./target/release/dotfiles
+```
+
+Or use CLI flags directly:
+
+```bash
+# List all available tasks
+./target/release/dotfiles --list
+
+# Preview commands without making changes
+./target/release/dotfiles --all --dry-run
+
+# Run everything except Neovim setup (with optional exclusions)
+./target/release/dotfiles --except-neovim [--no-postgres --no-fonts --no-git --no-touchcursor --no-nvm]
+
+# Run only Neovim (HazyVim + LSP tooling)
+./target/release/dotfiles --only-neovim
+
+# Run individual tasks
+./target/release/dotfiles --bash --tmux --mise --nvm
+```
+
+After running `--tmux`, start `tmux` and press `Ctrl-A` + `I` to install TPM plugins.
